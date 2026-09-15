@@ -1,0 +1,25 @@
+# Clinical/local data
+data/
+*.xlsx
+*.xls
+*.sav
+*.parquet
+
+# Generated outputs / prediction bundles
+outputs/
+token_cache/
+*.npz
+*.pt
+*.pth
+*.ckpt
+
+# Python/Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

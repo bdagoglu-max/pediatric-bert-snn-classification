@@ -1,0 +1,5 @@
+﻿pattern,replacement
+ateşi\s+var,ateş
+yüksek\s+ateş,ateş
+diyare,ishal
+öksürük\s+var,öksürük

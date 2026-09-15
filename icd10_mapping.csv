@@ -1,0 +1,12 @@
+﻿internal_label,publication_label,icd10_rule
+UROGENITAL,Diseases of the urogenital system,N00-N99
+GENERAL_EXAM,Contact with healthcare services and examination,Z00-Z99
+HEMATO_IMMUNO,Hematological and immunological diseases,D50-D89
+ENDOCRINE,"Endocrine, nutritional and metabolic diseases",E00-E90
+RESPIRATORY,Respiratory system diseases,J00-J99
+MUSCULOSKELETAL,Musculoskeletal system diseases,M00-M99; M912-M916
+CONGENITAL,Congenital anomalies,Q00-Q99
+SYMPTOMS,Symptoms and clinical findings,R00-R99
+GASTRO,Gastrointestinal system diseases,K00-K93
+OTHER_PEDS,Other pediatric diagnoses,A00-B99; G00-G99; H00-H59; H60-H95; I00-I99; L00-L99; S00-T98; P00-P96; O00-O99
+RARE,Neoplasms and specially coded conditions,C00-D48; CM-AL
