@@ -26,15 +26,15 @@ The clinical-text dataset is not included because it originates from pediatric e
 
 ## Files
 
-- `code/bert_snn_pipeline.py` — neural training and evaluation pipeline
-- `config/icd10_mapping.csv` — study-specific ICD-10 grouping definitions
-- `config/stopwords.txt` — study-specific stop-word list
-- `config/negation_terms.txt` — negation terms used by the preprocessing function
-- `config/lexical_replacements.csv` — lexical normalization rules
-- `config/neural_run_seeds.txt` — neural-model run seeds
-- `config/model_configuration.json` — main experimental settings
-- `docs/preprocessing_rules.md` — reproducible preprocessing description
-- `docs/data_and_privacy.md` — data-sharing and privacy notes
+- `bert_snn_pipeline.py` — neural training and evaluation pipeline
+- `icd10_mapping.csv` — study-specific ICD-10 grouping definitions
+- `stopwords.txt` — study-specific stop-word list
+- `negation_terms.txt` — negation terms used by the preprocessing function
+- `lexical_replacements.csv` — lexical normalization rules
+- `neural_run_seeds.txt` — neural-model run seeds
+- `model_configuration.json` — main experimental settings
+- `preprocessing_rules.md` — reproducible preprocessing description
+- `data_and_privacy.md` — data-sharing and privacy notes
 
 ## Main experimental settings
 
@@ -52,6 +52,10 @@ The clinical-text dataset is not included because it originates from pediatric e
 - Spike penalty coefficient: 0.10
 - Focal-loss gamma: 1.0
 
+### Run seeds in the manuscript
+
+The default neural-only configuration above includes seed 110 and omits seed 42 as a model run. The manuscript's cross-model comparisons use the ten run seeds shared by all eight models: 11, 22, 33, 42, 44, 55, 66, 77, 88, and 99. To run the neural models with that list, set `CFG.RUN_SEEDS` in `bert_snn_pipeline.py` accordingly. The fixed data split uses `SPLIT_SEED = 42`; this is separate from the model run seeds. The JSON and text files document settings; the pipeline reads its settings from `CFG`.
+
 ## Running the pipeline
 
 1. Create a Python environment and install the dependencies:
@@ -60,12 +64,12 @@ The clinical-text dataset is not included because it originates from pediatric e
 pip install -r requirements.txt
 ```
 
-2. Place an authorized local input file outside version control and update the data path/column names in `CFG` inside `code/bert_snn_pipeline.py`.
+2. Place an authorized local input file outside version control and update the data path/column names in `CFG` inside `bert_snn_pipeline.py`.
 
 3. Run:
 
 ```bash
-python code/bert_snn_pipeline.py
+python bert_snn_pipeline.py
 ```
 
 The code writes per-run metrics, class-wise metrics, prediction bundles, and raw/normalized confusion matrices, followed by mean ± standard-deviation summaries across neural-model runs.
